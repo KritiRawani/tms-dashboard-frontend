@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cynosure – Employee Self Service</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <!-- Matches Figma: circular/rounded logo mark -->
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="11" fill="white" fill-opacity="0.15"/>
+        <path d="M6 11C6 8.239 8.239 6 11 6s5 2.239 5 5-2.239 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="2" fill="white"/>
+      </svg>
+    </div>
+    <div class="logo-text-wrap">
+      <span class="logo-text">CYNOSURE</span>
+      <span class="logo-subtitle">technology strategy</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li class="nav-item active" title="Dashboard">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span class="nav-label">Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Users">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-people-fill"></i>
+          <span class="nav-label">Users</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Analytics">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-bar-chart-fill"></i>
+          <span class="nav-label">Analytics</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Projects">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-kanban-fill"></i>
+          <span class="nav-label">Projects</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Calendar">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-calendar3"></i>
+          <span class="nav-label">Calendar</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Messages">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-chat-dots-fill"></i>
+          <span class="nav-label">Messages</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Tasks">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-check2-circle"></i>
+          <span class="nav-label">Tasks</span>
+        </a>
+      </li>
+      <li class="nav-item" title="Settings">
+        <a href="#" class="nav-link-item">
+          <i class="bi bi-gear-fill"></i>
+          <span class="nav-label">Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="nav-item" title="Logout">
+      <a href="#" class="nav-link-item">
+        <i class="bi bi-box-arrow-left"></i>
+        <span class="nav-label">Logout</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ===================== MAIN WRAPPER ===================== -->
+<div class="main-wrapper" id="mainWrapper">
+
+  <!-- ===== TOP NAVBAR ===== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="topbar-title">
+        <span class="breadcrumb-label">Dashboard</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="year-selector">
+        <i class="bi bi-calendar3"></i>
+        <span>2025–2026</span>
+        <i class="bi bi-chevron-down"></i>
+      </div>
+      <div class="topbar-welcome">Welcome, <strong>Employee</strong></div>
+      <button class="topbar-icon-btn" title="Edit">
+        <i class="bi bi-pencil-square"></i>
+      </button>
+      <div class="topbar-avatar-wrap" id="topbarAvatar">
+        <img class="topbar-avatar-img" src="https://ui-avatars.com/api/?name=KA&background=5b67f8&color=fff&size=36&bold=true&font-size=0.4" alt="User Avatar"/>
+        <div class="avatar-dropdown" id="avatarDropdown">
+          <div class="avatar-info">
+            <strong>Kamlesh</strong>
+            <span>kamlesh@cynosure.com</span>
+          </div>
+          <hr/>
+          <a href="#"><i class="bi bi-person"></i> Profile</a>
+          <a href="#"><i class="bi bi-gear"></i> Settings</a>
+          <a href="#"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CONTENT AREA ===== -->
+  <main class="content-area">
+
+    <!-- Hello Banner -->
+    <div class="hello-banner">
+      <div class="hello-text">
+        <h1>Hello <span class="username-highlight">kamlesh,</span></h1>
+      </div>
+      <button class="create-btn" data-bs-toggle="modal" data-bs-target="#createTaskModal">
+        <i class="bi bi-plus-lg"></i> Create
+      </button>
+    </div>
+
+    <!-- ===== STAT CARDS ROW ===== -->
+    <div class="row g-3 mb-4 stat-cards-row">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card__blob"></div>
+          <div class="stat-card__icon">
+            <i class="bi bi-camera-video-fill"></i>
+          </div>
+          <div class="stat-card__label">Todays Meeting</div>
+          <div class="stat-card__value">12</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card stat-card--purple">
+          <div class="stat-card__blob"></div>
+          <div class="stat-card__icon">
+            <i class="bi bi-clipboard-check-fill"></i>
+          </div>
+          <div class="stat-card__label">Todays Task</div>
+          <div class="stat-card__value">12</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card stat-card--orange">
+          <div class="stat-card__blob"></div>
+          <div class="stat-card__icon">
+            <i class="bi bi-hourglass-split"></i>
+          </div>
+          <div class="stat-card__label">Total Pending task</div>
+          <div class="stat-card__value">12</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card stat-card--red">
+          <div class="stat-card__blob"></div>
+          <div class="stat-card__icon">
+            <i class="bi bi-calendar-event-fill"></i>
+          </div>
+          <div class="stat-card__label">Todays Meeting</div>
+          <div class="stat-card__value">12</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN GRID (3 equal columns on xl) ===== -->
+    <div class="row g-3">
+
+      <!-- ═══ LEFT COLUMN: Todo + Ongoing Projects ═══ -->
+      <div class="col-12 col-xl-4">
+
+        <!-- TO-DO LIST -->
+        <div class="card-panel mb-3">
+          <div class="panel-header">
+            <h6 class="panel-title"><i class="bi bi-list-check"></i> To Do List</h6>
+            <div class="panel-controls">
+              <div class="dropdown filter-dropdown">
+                <button class="filter-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  Today
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item active" href="#">Today</a></li>
+                  <li><a class="dropdown-item" href="#">Weekly</a></li>
+                  <li><a class="dropdown-item" href="#">Monthly</a></li>
+                  <li><a class="dropdown-item" href="#">Yearly</a></li>
+                </ul>
+              </div>
+              <button class="add-btn" id="addTodoBtn" title="Add Task">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add Task Form (hidden by default) -->
+          <div class="add-task-form" id="addTaskForm" style="display:none;">
+            <div class="input-group mb-2">
+              <input type="text" class="form-control form-control-sm" id="taskInput" placeholder="Task title..."/>
+              <select class="form-select form-select-sm" id="taskFrequency" style="max-width:110px;">
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+              </select>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-primary w-100" id="saveTaskBtn">Add Task</button>
+              <button class="btn btn-sm btn-outline-secondary" id="cancelTaskBtn">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Todo Items -->
+          <ul class="todo-list" id="todoList">
+            <li class="todo-item" data-id="1">
+              <button class="todo-star starred"><i class="bi bi-star-fill"></i></button>
+              <div class="todo-info">
+                <span class="todo-name">Design Task Management ...</span>
+                <span class="todo-meta">Task Management • By : Deepa Ma'am</span>
+              </div>
+              <span class="todo-badge badge--daily">Daily</span>
+              <button class="todo-delete" title="Delete"><i class="bi bi-x"></i></button>
+            </li>
+            <li class="todo-item" data-id="2">
+              <button class="todo-star"><i class="bi bi-star"></i></button>
+              <div class="todo-info">
+                <span class="todo-name">Design Wire frame</span>
+                <span class="todo-meta">Task Management • By : Gourav sir</span>
+              </div>
+              <span class="todo-badge badge--weekly">Weekly</span>
+              <button class="todo-delete" title="Delete"><i class="bi bi-x"></i></button>
+            </li>
+            <li class="todo-item" data-id="3">
+              <button class="todo-star"><i class="bi bi-star"></i></button>
+              <div class="todo-info">
+                <span class="todo-name">Scope Document</span>
+                <span class="todo-meta">Task Management • By : Gourav sir</span>
+              </div>
+              <span class="todo-badge badge--monthly">Monthly</span>
+              <button class="todo-delete" title="Delete"><i class="bi bi-x"></i></button>
+            </li>
+            <li class="todo-item" data-id="4">
+              <button class="todo-star"><i class="bi bi-star"></i></button>
+              <div class="todo-info">
+                <span class="todo-name">Document Creation</span>
+                <span class="todo-meta">Task Management • By : Gourav sir</span>
+              </div>
+              <span class="todo-badge badge--yearly">Yearly</span>
+              <button class="todo-delete" title="Delete"><i class="bi bi-x"></i></button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ONGOING PROJECTS -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h6 class="panel-title"><i class="bi bi-folder2-open"></i> Ongoing Projects</h6>
+          </div>
+          <div class="projects-list" id="projectsList">
+
+            <div class="project-item project-item--active">
+              <div class="project-item__header">
+                <span class="project-name">Update Employee Contact...</span>
+              </div>
+              <p class="project-desc">Ensure all employee contact details are up-to-date in the ESS portal. This includes phone numbers…</p>
+              <div class="project-time"><i class="bi bi-clock"></i> 09:30 PM – 10:00 AM</div>
+              <div class="project-progress-row">
+                <span>Progress</span>
+                <span class="progress-pct">62%</span>
+              </div>
+              <div class="progress project-progress">
+                <div class="progress-bar" style="width:62%"></div>
+              </div>
+              <div class="project-footer">
+                <div class="avatar-stack">
+                  <img src="https://ui-avatars.com/api/?name=A&background=e17055&color=fff&size=24" alt=""/>
+                  <img src="https://ui-avatars.com/api/?name=B&background=0984e3&color=fff&size=24" alt=""/>
+                  <img src="https://ui-avatars.com/api/?name=C&background=00b894&color=fff&size=24" alt=""/>
+                </div>
+                <div class="project-stats">
+                  <span><i class="bi bi-list-task"></i> 12 tasks</span>
+                  <span><i class="bi bi-lightning-charge"></i> 86 Activities</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-item__header">
+                <span class="project-name">Approve Leave Requests</span>
+              </div>
+              <p class="project-desc">Review and approve pending leave applications submitted via the ESS portal. Ensure leave…</p>
+              <div class="project-time"><i class="bi bi-clock"></i> 09:30 PM – 10:00 AM</div>
+              <div class="project-progress-row">
+                <span>Complete</span>
+                <span class="progress-pct progress-pct--complete">100%</span>
+              </div>
+              <div class="progress project-progress">
+                <div class="progress-bar progress-bar--complete" style="width:100%"></div>
+              </div>
+              <div class="project-footer">
+                <div class="avatar-stack">
+                  <img src="https://ui-avatars.com/api/?name=D&background=6c5ce7&color=fff&size=24" alt=""/>
+                  <img src="https://ui-avatars.com/api/?name=E&background=fd79a8&color=fff&size=24" alt=""/>
+                  <img src="https://ui-avatars.com/api/?name=F&background=fdcb6e&color=fff&size=24" alt=""/>
+                </div>
+                <div class="project-stats">
+                  <span><i class="bi bi-list-task"></i> 12 tasks</span>
+                  <span><i class="bi bi-lightning-charge"></i> 86 Activities</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-item__header">
+                <span class="project-name">Generate Monthly Attendance Report</span>
+              </div>
+              <p class="project-desc">Compile and generate monthly attendance data for all departments…</p>
+              <div class="project-time"><i class="bi bi-clock"></i> 09:30 PM – 10:00 AM</div>
+              <div class="project-progress-row">
+                <span>Progress</span>
+                <span class="progress-pct">45%</span>
+              </div>
+              <div class="progress project-progress">
+                <div class="progress-bar" style="width:45%"></div>
+              </div>
+              <div class="project-footer">
+                <div class="avatar-stack">
+                  <img src="https://ui-avatars.com/api/?name=G&background=e17055&color=fff&size=24" alt=""/>
+                  <img src="https://ui-avatars.com/api/?name=H&background=0984e3&color=fff&size=24" alt=""/>
+                </div>
+                <div class="project-stats">
+                  <span><i class="bi bi-list-task"></i> 8 tasks</span>
+                  <span><i class="bi bi-lightning-charge"></i> 54 Activities</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /LEFT COLUMN -->
+
+      <!-- ═══ CENTER COLUMN: Meetings + Tasks in Review ═══ -->
+      <div class="col-12 col-xl-4">
+
+        <!-- MEETING SCHEDULE -->
+        <div class="card-panel mb-3">
+          <div class="panel-header">
+            <h6 class="panel-title"><i class="bi bi-camera-video-fill"></i> Meeting</h6>
+            <div class="panel-controls">
+              <div class="dropdown filter-dropdown">
+                <button class="filter-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  Today
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item active" href="#">Today</a></li>
+                  <li><a class="dropdown-item" href="#">This Week</a></li>
+                  <li><a class="dropdown-item" href="#">This Month</a></li>
+                </ul>
+              </div>
+              <button class="add-btn" title="Add Meeting">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <ul class="meeting-list">
+            <li class="meeting-item">
+              <div class="meeting-info">
+                <span class="meeting-name">Team Stand-up Meeting</span>
+                <span class="meeting-time"><i class="bi bi-clock"></i> 09:15 AM – 09:15 AM</span>
+              </div>
+              <div class="meeting-duration">
+                <i class="bi bi-clock-history"></i> 70 min
+              </div>
+            </li>
+            <li class="meeting-item">
+              <div class="meeting-info">
+                <span class="meeting-name">Discussion with Client</span>
+                <span class="meeting-time"><i class="bi bi-clock"></i> 10:30 PM – 11:15 AM</span>
+              </div>
+              <div class="meeting-duration">
+                <i class="bi bi-clock-history"></i> 70 min
+              </div>
+            </li>
+            <li class="meeting-item">
+              <div class="meeting-info">
+                <span class="meeting-name">Interview Front end Developer</span>
+                <span class="meeting-time"><i class="bi bi-clock"></i> 11:30 AM – 01:00 PM</span>
+              </div>
+              <div class="meeting-duration">
+                <i class="bi bi-clock-history"></i> 70 min
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TASKS IN REVIEW -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h6 class="panel-title"><i class="bi bi-clipboard2-pulse-fill"></i> Tasks in Review</h6>
+          </div>
+          <ul class="review-list">
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Design Task Management ...</span>
+                <span class="review-meta">Submitted: Yesterday • To: Deepa Ma'am</span>
+              </div>
+              <span class="review-badge badge--submitted">Submitted</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Design Wire frame</span>
+                <span class="review-meta">Submitted: Yesterday • To: Gourav sir</span>
+              </div>
+              <span class="review-badge badge--submitted">Submitted</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Scope Document</span>
+                <span class="review-meta">Submitted: Yesterday • To: Gourav sir</span>
+              </div>
+              <span class="review-badge badge--submitted">Submitted</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Document Creation</span>
+                <span class="review-meta">Submitted: Yesterday • To: Gourav sir</span>
+              </div>
+              <span class="review-badge badge--submitted">Submitted</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">User Experience Research</span>
+                <span class="review-meta">Submitted: Today • To: Deepa Ma'am</span>
+              </div>
+              <span class="review-badge badge--inreview">In Review</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Prototype Development</span>
+                <span class="review-meta">Submitted: Today • To: Aditya sir</span>
+              </div>
+              <span class="review-badge badge--inreview">In Review</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Usability Testing Report</span>
+                <span class="review-meta">Submitted: Today • To: Deepa Ma'am</span>
+              </div>
+              <span class="review-badge badge--inreview">In Review</span>
+            </li>
+            <li class="review-item">
+              <div class="review-info">
+                <span class="review-name">Design System Documentation</span>
+                <span class="review-meta">Submitted: Today • To: Deepa Ma'am</span>
+              </div>
+              <span class="review-badge badge--pending">Pending</span>
+            </li>
+          </ul>
+        </div>
+
+      </div><!-- /CENTER COLUMN -->
+
+      <!-- ═══ RIGHT COLUMN: Upcoming Events + Feed ═══ -->
+      <div class="col-12 col-xl-4">
+
+        <!-- UPCOMING EVENTS -->
+        <div class="card-panel mb-3">
+          <div class="panel-header">
+            <h6 class="panel-title"><i class="bi bi-calendar-event-fill"></i> Upcoming Events</h6>
+            <div class="panel-controls">
+              <button class="icon-nav-btn"><i class="bi bi-chevron-left"></i></button>
+              <button class="icon-nav-btn"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div class="events-list">
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">03</span>
+                <span class="event-month">JULY</span>
+              </div>
+              <div class="event-info">
+                <span class="event-name">Project Kickoff</span>
+                <span class="event-detail">The event details will come here in this line...</span>
+                <span class="event-time"><i class="bi bi-clock"></i> 12:00 PM</span>
+              </div>
+              <div class="event-end-date">
+                <span class="event-day">05</span>
+                <span class="event-month">JULY</span>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">10</span>
+                <span class="event-month">JULY</span>
+              </div>
+              <div class="event-info">
+                <span class="event-name">Team Building Activity</span>
+                <span class="event-detail">Outdoor team bonding session for all departments...</span>
+                <span class="event-time"><i class="bi bi-clock"></i> 09:00 AM</span>
+              </div>
+              <div class="event-end-date">
+                <span class="event-day">10</span>
+                <span class="event-month">JULY</span>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">15</span>
+                <span class="event-month">AUG</span>
+              </div>
+              <div class="event-info">
+                <span class="event-name">Independence Day Celebration</span>
+                <span class="event-detail">Company-wide celebration with cultural programs...</span>
+                <span class="event-time"><i class="bi bi-clock"></i> 10:00 AM</span>
+              </div>
+              <div class="event-end-date">
+                <span class="event-day">15</span>
+                <span class="event-month">AUG</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEED / NOTIFICATIONS -->
+        <div class="card-panel feed-panel">
+          <div class="panel-header feed-panel-header">
+            <div class="feed-header-left">
+              <h6 class="panel-title"><i class="bi bi-rss-fill"></i> Feed</h6>
+              <span class="feed-count-badge">2</span>
+            </div>
+            <div class="feed-controls">
+              <button class="feed-tab active" id="viewAllTab">View All</button>
+              <button class="feed-tab" id="unreadTab">Unread (2)</button>
+              <button class="feed-mark-read" id="markAllRead">Mark all as read</button>
+            </div>
+          </div>
+
+          <div class="feed-list" id="feedList">
+
+            <div class="feed-date-divider">THURSDAY, 26 JUN</div>
+
+            <div class="feed-item feed-item--unread">
+              <div class="feed-item__dot"></div>
+              <div class="feed-item__content">
+                <div class="feed-item__title">
+                  New Task Assigned
+                  <span class="unread-label">Unread</span>
+                </div>
+                <p class="feed-item__desc">You have been assigned a new task by Ramesh pandey (Team Lead) in the...</p>
+                <div class="feed-item__meta">By : Ramesh Pandey | 12:32</div>
+              </div>
+            </div>
+
+            <div class="feed-item feed-item--unread">
+              <div class="feed-item__dot"></div>
+              <div class="feed-item__content">
+                <div class="feed-item__title">
+                  New Task Assigned
+                  <span class="unread-label">Unread</span>
+                </div>
+                <p class="feed-item__desc">You have been assigned a new task by Ramesh pandey (Team Lead) in the...</p>
+                <div class="feed-item__meta">By : Ramesh Pandey | 12:32</div>
+              </div>
+            </div>
+
+            <div class="feed-item feed-item--milestone">
+              <div class="feed-item__dot feed-item__dot--milestone"></div>
+              <div class="feed-item__content">
+                <div class="feed-item__title">Travel management reached a Milestone</div>
+                <p class="feed-item__desc">Agenda of the meeting will be come here and also share your thoughts on th...</p>
+                <div class="milestone-emoji">🎉</div>
+                <div class="feed-item__meta">System generated | 12:32</div>
+              </div>
+            </div>
+
+            <div class="feed-date-divider">WEDNESDAY, 25 JAN</div>
+
+            <div class="feed-item">
+              <div class="feed-item__dot feed-item__dot--approved"></div>
+              <div class="feed-item__content">
+                <div class="feed-item__title">Task Approved</div>
+                <p class="feed-item__desc">Your AppXchange task has been approved.</p>
+                <div class="feed-item__meta">By : Ramnee Ma'am | 14:27</div>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-item__dot feed-item__dot--project"></div>
+              <div class="feed-item__content">
+                <div class="feed-item__title">You were added in a Project</div>
+                <p class="feed-item__desc">You have been added in Task management Project.</p>
+                <div class="feed-item__meta">By : Gourav sir | 14:27</div>
+              </div>
+            </div>
+
+            <div class="feed-date-divider">TUESDAY, 24 JAN</div>
+
+            <div class="feed-item">
+              <div class="feed-item__dot feed-item__dot--approved"></div>
+              <div class="feed-item__content">
+                <div class="feed-item__title">Task Approved</div>
+                <p class="feed-item__desc">Your AppXchange task has been approved.</p>
+                <div class="feed-item__meta">By : Ramnee Ma'am | 14:27</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /RIGHT COLUMN -->
+
+    </div><!-- /end main grid -->
+
+  </main>
+</div>
+
+<!-- ===== CREATE TASK MODAL ===== -->
+<div class="modal fade" id="createTaskModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-plus-circle-fill me-2"></i>Create New Task</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Task Name</label>
+          <input type="text" class="form-control" id="modalTaskName" placeholder="Enter task name..."/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="modalCategory">
+            <option>Task Management</option>
+            <option>Meeting</option>
+            <option>Project</option>
+            <option>Review</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Frequency</label>
+          <select class="form-select" id="modalFrequency">
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+            <option>Yearly</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Assigned By</label>
+          <input type="text" class="form-control" id="modalAssignedBy" placeholder="Name..."/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" id="modalCreateBtn">Create Task</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;">
+  <div id="appToast" class="toast align-items-center text-white border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMessage">Action completed.</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

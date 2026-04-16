@@ -1,0 +1,222 @@
+// ============================================================
+// CYNOSURE ESS Dashboard – style.scss
+// SCSS Source (compiles to style.css)
+// Run: sass css/style.scss css/style.css --watch
+// ============================================================
+
+// ─── Variables ───────────────────────────────────────────────
+$clr-primary:       #5b67f8;
+$clr-primary-dark:  #4250e8;
+$clr-primary-light: #eef0ff;
+$clr-purple:        #7c5ce7;
+$clr-orange:        #f59e0b;
+$clr-red:           #ef4444;
+$clr-green:         #10b981;
+$clr-teal:          #06b6d4;
+
+$sidebar-bg:        #1a1d2e;
+$sidebar-width:     68px;
+$sidebar-expanded:  220px;
+$sidebar-text:      #8892b0;
+
+$bg-page:           #f4f6fb;
+$bg-card:           #ffffff;
+$bg-card-hover:     #f9fafb;
+
+$text-primary:      #1e2340;
+$text-secondary:    #6b7280;
+$text-muted:        #9ca3af;
+$border-color:      #e8eaf0;
+
+$topbar-h:          60px;
+$topbar-bg:         #ffffff;
+
+$font-base:         'DM Sans', sans-serif;
+$font-display:      'Syne', sans-serif;
+
+$shadow-sm:         0 1px 4px rgba(30,35,64,.06);
+$shadow-md:         0 4px 16px rgba(30,35,64,.10);
+$shadow-lg:         0 8px 32px rgba(30,35,64,.14);
+
+$radius-sm:         6px;
+$radius-md:         12px;
+$radius-lg:         18px;
+
+$trans-base:        all .22s cubic-bezier(.4,0,.2,1);
+
+// ─── Mixins ──────────────────────────────────────────────────
+@mixin flex-center { display: flex; align-items: center; justify-content: center; }
+@mixin flex-between { display: flex; align-items: center; justify-content: space-between; }
+@mixin text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@mixin card-base {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+// ─── Reset ───────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; scroll-behavior: smooth; }
+body { font-family: $font-base; background: $bg-page; color: $text-primary; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; padding: 0; margin: 0; }
+
+// ─── Sidebar ─────────────────────────────────────────────────
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  height: 100vh; width: $sidebar-width;
+  background: $sidebar-bg;
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 1000;
+  transition: width .28s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+
+  &:hover, &.expanded { width: $sidebar-expanded; }
+
+  .sidebar-logo {
+    @include flex-center;
+    gap: 10px;
+    padding: 18px 0 16px;
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    min-height: 64px;
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, $clr-primary, $clr-purple);
+      border-radius: $radius-sm;
+      @include flex-center;
+      i { color: #fff; font-size: 18px; }
+    }
+
+    .logo-text {
+      font-family: $font-display;
+      font-size: 13px; font-weight: 800;
+      letter-spacing: 2px; color: #fff;
+      opacity: 0; transition: opacity .2s;
+    }
+  }
+
+  &:hover .logo-text,
+  &.expanded .logo-text { opacity: 1; }
+
+  .nav-link-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    color: $sidebar-text;
+    border-radius: $radius-sm;
+    transition: $trans-base;
+
+    i { font-size: 18px; flex-shrink: 0; width: 22px; text-align: center; }
+
+    .nav-label { font-size: 13px; font-weight: 500; opacity: 0; transition: opacity .2s; }
+
+    &:hover { background: rgba(255,255,255,.07); color: #fff; }
+  }
+
+  &:hover .nav-label,
+  &.expanded .nav-label { opacity: 1; }
+
+  .nav-item.active .nav-link-item {
+    background: rgba($clr-primary, .18);
+    color: $clr-primary;
+    i { color: $clr-primary; }
+  }
+}
+
+// ─── Main Wrapper ─────────────────────────────────────────────
+.main-wrapper {
+  margin-left: $sidebar-width;
+  transition: margin-left .28s cubic-bezier(.4,0,.2,1);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+// ─── Topbar ───────────────────────────────────────────────────
+.topbar {
+  position: sticky; top: 0;
+  height: $topbar-h; background: $topbar-bg;
+  border-bottom: 1px solid $border-color;
+  @include flex-between;
+  padding: 0 20px;
+  z-index: 900; box-shadow: $shadow-sm;
+}
+
+// ─── Stat Cards ───────────────────────────────────────────────
+.stat-card {
+  @include card-base;
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: $trans-base;
+  position: relative; overflow: hidden;
+
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-md; }
+
+  &__icon {
+    width: 36px; height: 36px; border-radius: $radius-sm;
+    @include flex-center; font-size: 16px; margin-bottom: 4px;
+  }
+  &__label { font-size: 12px; color: $text-secondary; font-weight: 500; }
+  &__value { font-family: $font-display; font-size: 28px; font-weight: 800; line-height: 1; }
+
+  &--blue  { .stat-card__icon { background: #dbeafe; color: #2563eb; } .stat-card__value { color: #2563eb; } }
+  &--purple{ .stat-card__icon { background: #ede9fe; color: $clr-purple; } .stat-card__value { color: $clr-purple; } }
+  &--orange{ .stat-card__icon { background: #fef3c7; color: $clr-orange; } .stat-card__value { color: $clr-orange; } }
+  &--red   { .stat-card__icon { background: #fee2e2; color: $clr-red; } .stat-card__value { color: $clr-red; } }
+}
+
+// ─── Card Panel ───────────────────────────────────────────────
+.card-panel { @include card-base; }
+
+.panel-header {
+  @include flex-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid $border-color;
+  background: #fafbff;
+}
+
+.panel-title {
+  font-family: $font-display; font-size: 13px; font-weight: 700;
+  color: $text-primary; @include flex-center; gap: 7px; margin: 0;
+  i { color: $clr-primary; font-size: 14px; }
+}
+
+// ─── Badges ───────────────────────────────────────────────────
+$badge-map: (
+  'daily':    (#dbeafe, #1d4ed8),
+  'weekly':   (#d1fae5, #065f46),
+  'monthly':  (#fef3c7, #92400e),
+  'yearly':   (#fce7f3, #9d174d),
+  'submitted':(#d1fae5, #065f46),
+  'inreview': (#fef3c7, #92400e),
+  'pending':  (#fee2e2, #991b1b),
+);
+
+@each $name, $colors in $badge-map {
+  .badge--#{$name} {
+    background: nth($colors, 1);
+    color: nth($colors, 2);
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 20px;
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────
+@media (max-width: 991.98px) {
+  .sidebar { width: 0; }
+  .sidebar.mobile-open {
+    width: $sidebar-expanded;
+    box-shadow: 4px 0 24px rgba(0,0,0,.3);
+    .logo-text, .nav-label { opacity: 1; }
+  }
+  .main-wrapper { margin-left: 0; }
+  .topbar-welcome { display: none; }
+}
+
+@media (max-width: 575.98px) {
+  .content-area { padding: 12px; }
+  .hello-text h1 { font-size: 18px; }
+  .stat-card__value { font-size: 22px; }
+}
