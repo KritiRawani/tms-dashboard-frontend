@@ -117,11 +117,5 @@ OR
 
 ---
 
-##  Submission Links
-- GitHub Repo: https://github.com/yourusername/tms-dashboard-frontend
-- Live Demo: https://yourusername.github.io/tms-dashboard-frontend/
-
----
-
 ##  Acknowledgement
 This project was developed as part of the selection process for the Junior Frontend Developer role.
